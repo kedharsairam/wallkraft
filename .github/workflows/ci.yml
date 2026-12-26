@@ -17,7 +17,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        # kraft-foundation is public, so no credentials are needed. It sits beside the
+        # kraft-foundation is private (since 2026-12-20), read with a read-only deploy key. It sits beside the
         # repository root. Both settings.gradle.kts (inside android/) and the gate below
         # (run with working-directory android/) address it as ../kraft-foundation.
         # An earlier version said ../../, which escapes the repository and only worked
@@ -28,6 +28,9 @@ jobs:
         with:
           repository: kedharsairam/kraft-foundation
           path: kraft-foundation
+          # kraft-foundation is private (since 2026-12-20), so the default GITHUB_TOKEN
+          # cannot read it. Read-only deploy key on kraft-foundation.
+          ssh-key: ${{ secrets.KRAFT_FOUNDATION_DEPLOY_KEY }}
 
 
       - name: Set up JDK 21
