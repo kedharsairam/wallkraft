@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: check
         run: |
           ANDROID_VER=$(grep -oP 'versionName\s*=\s*"\K[^"]+' android/app/build.gradle.kts)
@@ -32,19 +32,16 @@ jobs:
         working-directory: android
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Checkout kraft-foundation (composite-build sibling)
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: kedharsairam/kraft-foundation
           path: kraft-foundation
-          # kraft-foundation is private (since 2026-12-20), so the default GITHUB_TOKEN
-          # cannot read it. Read-only deploy key on kraft-foundation.
-          ssh-key: ${{ secrets.KRAFT_FOUNDATION_DEPLOY_KEY }}
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '21'
@@ -59,7 +56,7 @@ jobs:
         run: node ../kraft-foundation/tools/kraft-lint/kraft-lint.js . --format github
 
       - name: Cache Gradle packages
-        uses: actions/cache@v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.gradle/caches
@@ -110,7 +107,7 @@ jobs:
           echo "File: WallKraft-${VERSION}-android-arm64.apk" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Create Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@bf086daee56da7ada83549cda7cd1bdfa0780815 # v3.0.5
         with:
           name: WallKraft ${{ github.ref_name }}
           body: |
