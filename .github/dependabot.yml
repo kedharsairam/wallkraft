@@ -12,3 +12,9 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    # Major bumps (AGP, Kotlin, KSP, Gradle wrapper, Compose BOM) move the whole
+    # portfolio together and are done by hand, not one repo at a time.
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
