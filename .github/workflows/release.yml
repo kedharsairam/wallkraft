@@ -55,6 +55,9 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
+      - name: Quality gate
+        run: node ../kraft-foundation/tools/kraft-lint/kraft-lint.js . --format github
+
       - name: Cache Gradle packages
         uses: actions/cache@v4
         with:
