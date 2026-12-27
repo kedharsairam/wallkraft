@@ -32,6 +32,7 @@ val hasReleaseKey = keystoreProperties.isNotEmpty()
 android {
     namespace = "com.wallkraft.app"
     compileSdk = 37
+    compileSdkMinor = 1
 
     // Disable AGP dependency metadata signing block for F-Droid.
     // AGP embeds an extra signing block (ID 0x504B4453) with dependency hashes
