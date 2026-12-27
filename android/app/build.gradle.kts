@@ -250,3 +250,14 @@ dependencies {
     kspAndroidTest(libs.hilt.compiler)
     debugImplementation(libs.compose.ui.test.manifest)
 }
+
+// Hilt 2.61's compiler pins kotlin-metadata-jvm 2.3.21 (reads Kotlin metadata up to 2.4.0)
+// while the toolchain is on Kotlin 2.5.0. Force the matching metadata reader on the
+// processor classpaths only (as Dagger's error advises); the app runtime is unaffected.
+configurations
+    .matching {
+        it.isCanBeResolved &&
+            (it.name.startsWith("hiltAnnotationProcessor") || it.name.endsWith("ProcessorClasspath"))
+    }.configureEach {
+        resolutionStrategy.force("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0")
+    }
